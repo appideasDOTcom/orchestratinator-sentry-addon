@@ -1,6 +1,6 @@
 # orchestratinator-sentry-addon
 
-An add-on that will connect the APP(ideas) Orchestratinator
+An add-on that connects the APP(ideas) Orchestratinator
 (https://appideas.com/orchestratinator/) to Sentry. This repository is public.
 
 This file is the repo's brief: rulings, their reasons, and what is undecided.
@@ -11,10 +11,13 @@ Keep it current in the same pass as the change that makes it untrue.
 - **1.3.0 is the version for the list** (operator, 2026-12-26, relayed in 20376), packed as
   submission 6, the last (20382). Submission 5 has the same number and an older README:
   its archive isn't the one to list. 1.3.0 is 0.1.3, which passed both readings (20360,
-  20362), with that number and the designer's words for a floor with guests. Left before the list: a
-  signed-in add-on on a floor with a guest (`coordinator-2` has it for all four) and
-  QA's audit. If the operator changes a sentence, the number stays.
-  It is a sign-in: 33 of Sentry's 89 tools, no window. `docs/design.md` has the
+  20362), with that number and the designer's words for a floor with guests.
+- **Ready for QA** (20411). The operator opens QA; no pull request before that and their go.
+  **Change nothing in `addon/` unless QA asks.** The branch for the list then starts from
+  the public repository's `main`, not `develop`.
+- **On a floor with a guest, the signed-in run passed** (relayed in 20411). The round's
+  sign-ins are signed out, so nobody can make a direct call any more.
+- It is a sign-in: 33 of Sentry's 89 tools, no window. `docs/design.md` has the
   reasons, `test/sentry-names.json` every decision.
 - **The run in the app is done** (2026-12-26, 0.1.2, by the desktop app's developer,
   20339): each prompt came where the design says and nowhere else. Results, and those
@@ -22,9 +25,10 @@ Keep it current in the same pass as the change that makes it untrue.
 - **All 33 names are in the list a signed-in client is given**
   (`.captures/tools-list-2026-12-26.json`, 86 tools), with the same arguments.
 - **The test project `orchestratinator-test`** in the organization `appideas` stays until
-  `coordinator-2` says so. The operator then deletes it by hand: no tool can.
-- **Not seen yet: a real link, a floor that has guests, Remove, and Sentry's sign-in
-  page.** The README says only what the scopes show of that page.
+  the listing. The operator then deletes it by hand, and looks whether its release went
+  too: `docs/testing.md`.
+- **Not seen yet: a real link, Remove, and Sentry's sign-in page.** The README says only
+  what the scopes show of that page.
 - **Test data** (operator, 2026-12-26, relayed in 20185): tests change or delete only
   what they made, named "Orchestratinator test". The operator's own items may be read.
 
@@ -100,7 +104,7 @@ writing anything. It wins over this file on the format.
 | Expected tool calls don't ask each time (`server.everyday`). Never for what can't be undone | Every add-on (operator) |
 | Guests on a floor use the service as the person who added it, and the README warns of it | Jira (operator); REFERENCE.md says it for all. **Not Sentry**: it stays off such floors |
 | The operator picks the version number for the list | Jira and Trello (operator) |
-| License MIT; author "APP(ideas)", `https://appideas.com`; tools only, no window | Jira and Trello. **Not yet given for Sentry**: used as the default |
+| License MIT; author "APP(ideas)", `https://appideas.com`; tools only, no window | Jira and Trello. For Sentry, `coordinator-2`'s call from those (20418), named to the operator; it stands unless they say otherwise |
 
 An exception given to one add-on does not carry over. Trello's leave to reword
 text unasked is Trello's alone.
@@ -154,4 +158,5 @@ Tools: `scripts/can-sign-in.mjs`, `scripts/check-live.mjs`, `scripts/send-test-e
 checks is in `docs/testing.md`.
 
 Skills here: `channel-check` (reading the channel), `addon-kit` (the list's tools)
-and `make-the-addon` (the path from nothing to a listed add-on).
+and `make-the-addon` (the path from nothing to a listed add-on, and what to do when QA
+or Sentry changes something).

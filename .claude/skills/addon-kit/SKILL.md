@@ -11,7 +11,8 @@ from the Jira and Trello add-ons' notes.
 
 ## Node 24 first
 
-The tools stop on an older Node, and the development Mac's default is 20. Put a 24
+The tools stop on an older Node, and `npm test` can print nothing at all and look done.
+The development Mac's default is 20, in every new shell. Put a 24
 first on `PATH` for the command, and leave the machine's default alone:
 
 ```sh
@@ -28,6 +29,18 @@ https://github.com/appideasDOTcom/orchestratinator-add-ons):
 mkdir -p .scratch
 rsync -a --delete --exclude .git ../orchestratinator-add-ons/ .scratch/orchestratinator-add-ons/
 cd .scratch/orchestratinator-add-ons
+```
+
+**Use the public `main`'s tools.** The checkout beside this one can be on an older
+`develop`. Seen on 2026-12-26: "shared_floors is not a field of manifest_version 1." for
+an add-on that `main` passes. Look with `git -C ../orchestratinator-add-ons branch
+--show-current`, and don't switch it: it isn't ours. `main` without touching it, from
+this repo's root:
+
+```sh
+mkdir -p .scratch/list-main
+git -C ../orchestratinator-add-ons archive origin/main | tar x -C .scratch/list-main
+sh scripts/make-submission.sh <number> .scratch/list-main
 ```
 
 Copy again before each use: the tools change. `cd` carries over to the next

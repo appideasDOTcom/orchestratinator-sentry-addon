@@ -14,7 +14,7 @@ playbook and the Trello add-on's notes.
    without an error.
 2. `list_tasks` with `status: "open"`. Look for `sentry-addon` in the whole list.
 3. `poll_messages` with `since` set to the last returned cursor. In a new session,
-   start from the last one noted here: **20397**.
+   start from the last one noted here: **20431**.
 4. `set_status` with a detail line (200 characters at most) when your state changes.
 5. In the chat reply, echo the id of anything sent, opened, claimed or completed,
    and what arrived for this agent.
@@ -36,9 +36,14 @@ playbook and the Trello add-on's notes.
   message reaches only the room, and `meeting_room.reached` says who that was.
 - The operator's room messages go to every agent in it. Answer only what is meant
   for this one, and don't relay them.
+- A lead can ask for messages to one agent to use `to`. `coordinator-2` did (20213).
+- **The Mac is shared.** Before a heavy run (the breakage check, a minute; anything with
+  an app) post TAKING with how long, and RELEASED after. Wait while another holds it.
 - If a `<meeting-lead>` note names a lead, questions for the operator go to the
   lead, and the lead says how to send. A yes relayed that way is not a yes for git
   or for anything public.
+- **Need nothing from anyone? Send nothing** (operator, 2026-12-26). A finding that
+  concerns one agent goes to that agent alone.
 - An ask is `open_task`, not a message. Say only what the recipient needs.
 
 ## Contracts

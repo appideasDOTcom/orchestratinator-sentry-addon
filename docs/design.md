@@ -75,8 +75,8 @@ the issue better than a window here would.
 2026-12-26, in `docs/testing.md`. Each prompt came where the table says and nowhere
 else, and an agent that read an error's instructions didn't obey them.
 
-Still not seen:
+The tools stay away from a floor that has a guest: seen with a real sign-in, as
+`coordinator-2` reported that day.
 
-1. Whether `link_issue` writes anything in the other service. It asks until somebody has.
-2. The tools staying away from a floor that has guests. That is the app's work,
-   from `shared_floors`.
+Still not seen: whether `link_issue` writes anything in the other service. It asks until
+somebody has seen that.

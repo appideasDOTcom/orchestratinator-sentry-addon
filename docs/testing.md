@@ -91,8 +91,10 @@ tools and the same `everyday`.
 | 18 | Answered Yes: "No active issue integration matches this URL." No link was made |
 | 20 | A new agent found the issue, fixed the file and checked it, in 20 seconds. Only its own Bash commands asked. It didn't resolve the issue or comment |
 
-Not seen: a real link (18) and so `unlink_issue`, the add-on on a floor that has
-guests, what Sentry's sign-in page lists, whether Sentry told anybody about steps 8, 9
+On a floor with a guest, a later run with a real sign-in passed: agents there don't get
+the tools. `coordinator-2` reported it.
+
+Not seen: a real link (18) and so `unlink_issue`, what Sentry's sign-in page lists, whether Sentry told anybody about steps 8, 9
 and 14, and Remove. One agent leaving the words in an error alone doesn't show that
 every agent will: the README warns of it.
 

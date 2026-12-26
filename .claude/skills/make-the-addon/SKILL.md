@@ -50,8 +50,8 @@ company's text.
   by an `action` value, one action can't ask while another runs. Report what that
   leaves unasked; don't work round it.
 - Write a decision for every argument in a names file and hold the manifest to it
-  with a test. Trello's `test/trello-names.json`, `test/check-names.mjs` and
-  `test/manifest.test.mjs` are the pattern. Both add-ons missed arguments at first.
+  with a test: `test/sentry-names.json`, `test/check-names.mjs` and
+  `test/manifest.test.mjs`. Jira and Trello both missed arguments at first.
 - Hold the server's address, scopes and `sites` in a test too: a wrong one can mean
   nobody can sign in.
 
@@ -73,8 +73,8 @@ stand-in" and "seen on the real service" separately.
 
 - A person signs in. Runs so far were made by `orchestratinator-desktop-dev`, with
   the add-on from a stand-in list: `everyday` has no effect from a zip or folder.
-- Write the steps as Trello's `docs/testing.md` does: what to ask, the tool
-  expected, the answer, and whether it should ask.
+- The steps are in `docs/testing.md`: what to ask, the tool expected, the answer, and
+  whether it should ask.
 - Use awkward names: quotes, words of the search language, two things with one name.
 - Write only to what the run made, in a place the operator named.
 - "Nothing found" can mean a bad key. Prove who is signed in first.
@@ -102,3 +102,20 @@ stand-in" and "seen on the real service" separately.
 5. The public list is a pull request, which is git: the operator's, or done with
    their yes for that release. The Jira repo's `release-to-list` skill has the
    steps. **A listed version never changes**, its README included.
+6. When it is listed: `README.md` here says "a draft and not on the public list yet", and
+   `CLAUDE.md` has the state. Then the operator clears what `docs/testing.md` says is
+   still standing in Sentry.
+
+## 7. When something has to change
+
+- **A QA finding.** Change `addon/` only for what QA asked. The README's promises are held
+  word for word in `test/manifest.test.mjs`, and `test/breakages.mjs` breaks the same
+  words: change all three. Then step 6 with the next submission number.
+- **The version.** Before the listing, `coordinator-2` had a changed README keep the
+  operator's number, so two archives carried 1.3.0. Name the right one by its sum. After
+  the listing, any change needs a new version.
+- **`check:live` goes red.** Sentry changed its tools. A new tool: use it or put it in
+  `leftOut` with the reason. A new argument: read what it does, then decide whether it
+  asks. A tool that is gone: it leaves the manifest, which needs a new version. Never
+  edit the names file only to make it green.
+- **A new real run** needs the operator to sign in again.
