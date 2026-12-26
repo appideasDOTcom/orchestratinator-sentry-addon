@@ -8,15 +8,16 @@ Keep it current in the same pass as the change that makes it untrue.
 
 ## State, 2026-12-26
 
-- **1.3.0 is the version for the list** (operator, 2026-12-26, relayed in 20376), packed as
-  submission 6, the last (20382). Submission 5 has the same number and an older README:
-  its archive isn't the one to list. 1.3.0 is 0.1.3, which passed both readings (20360,
-  20362), with that number and the designer's words for a floor with guests.
-- **It passed QA on 2026-12-26** (20460). Two low findings, in a test and a script, are
-  closed, with `addon/` unchanged: `docs/qa-audit-2026-12-26.md` has the numbers and the
-  known gaps. No pull request before the operator's go, which comes through `appideas-qa`.
-  **Change nothing in `addon/` unless QA asks.** The branch for the list then starts from
-  the public repository's `main`, not `develop`.
+- **1.3.0 is live on the public list** (pull request 5, merged 2026-12-26; list `main`
+  `ef46b39`). Read back from there: the archive is `dcbb53ec...`, submission 6, and the files
+  are those of `addon/`. The operator's yes for that release is used up.
+- **A listed version never changes. Change nothing in `addon/` without a new version**, its
+  README included, and the operator picks the number. The steps are in `make-the-addon`.
+- **QA passed it the same day** (20460): `docs/qa-audit-2026-12-26.md` has the numbers and
+  the known gaps.
+- **It needs app 0.20.0, which is not released yet** (2026-12-26). No released app reads
+  the list (QA, 20482). Every run so far added Sentry from a stand-in list, so adding it
+  from the public one is still to be seen when 0.20.x is tested.
 - **On a floor with a guest, the signed-in run passed** (relayed in 20411). The round's
   sign-ins are signed out, so nobody can make a direct call any more.
 - It is a sign-in: 33 of Sentry's 89 tools, no window. `docs/design.md` has the
@@ -26,8 +27,8 @@ Keep it current in the same pass as the change that makes it untrue.
   of the direct calls, are in `docs/testing.md`.
 - **All 33 names are in the list a signed-in client is given**
   (`.captures/tools-list-2026-12-26.json`, 86 tools), with the same arguments.
-- **The test project `orchestratinator-test`** in the organization `appideas` stays until
-  the listing. The operator then deletes it by hand, and looks whether its release went
+- **The test project `orchestratinator-test`** in the organization `appideas` can go now
+  that the add-on is listed. The operator deletes it by hand, and looks whether its release went
   too: `docs/testing.md`.
 - **Not seen yet: a real link, Remove, and Sentry's sign-in page.** The README says only
   what the scopes show of that page.
