@@ -1,0 +1,91 @@
+---
+name: make-the-addon
+description: The path from nothing to a listed Sentry add-on, as the Jira and Trello add-ons learned it. Covers choosing a sign-in or a connector, getting the service's tool list, deciding which tools run without asking, the README, tests, a real run, submissions and the public list. Use when starting the add-on, naming its tools, writing its README, or preparing a version.
+---
+
+# Making the add-on
+
+**Nothing here has been done from this repo.** It is what the Jira and Trello
+add-ons recorded up to 2026-12-25. Correct it as each step is done here. The rules
+are the add-ons repository's REFERENCE.md; this is what it does not say.
+
+The Trello repo is the closest example of a sign-in. For a connector, start from
+the list's `template/`, not from the Jira repo's `addon/`, which was replaced.
+
+## 1. Sign-in or connector
+
+Check in this order, from public pages, before any code:
+
+1. Does Sentry document an MCP server that people sign in to?
+2. Does it list its tools **by name**? A manifest can only name tools.
+3. Can a program register itself with no secret, with PKCE S256 and a return to
+   `127.0.0.1`? The Trello repo's `scripts/can-sign-in.mjs <address>` reads this
+   from public metadata and signs in to nothing. Its yes is on paper: ask
+   `coordinator-2` to run the app's own check. Before believing a no, read which
+   part it names.
+4. Can the scopes be held to what the tools need, and leave out deleting?
+5. Only if one fails: a connector on the public REST API.
+
+## 2. The tool list
+
+Only a signed-in client gets `tools/list`. `coordinator-2` has the script and the
+operator presses. Keep the answer in `.captures/`, never in git: it is another
+company's text.
+
+- Look in the service's documentation for a longer list at another address or
+  query. Jira's plain address hid tools that `?tools=all` names.
+- Asking for some of the scopes can fail with no error: with 7 of Trello's 12, the
+  page's Accept stayed disabled. Each try costs the operator a press, so don't
+  narrow by trial.
+
+## 3. Which tools, and which run without asking
+
+- Name the few that do the job. Leave out any tool that runs other tools by name.
+- For each tool that writes, read **every argument** and what it is used for, not
+  the description, and never go by the service's `destructiveHint`. Does it
+  replace something? Change who can see it? Take anything at all? REFERENCE.md has
+  the table.
+- `unless` sees which arguments are given, not their values. When one tool chooses
+  by an `action` value, one action can't ask while another runs. Report what that
+  leaves unasked; don't work round it.
+- Write a decision for every argument in a names file and hold the manifest to it
+  with a test. Trello's `test/trello-names.json`, `test/check-names.mjs` and
+  `test/manifest.test.mjs` are the pattern. Both add-ons missed arguments at first.
+- Hold the server's address, scopes and `sites` in a test too: a wrong one can mean
+  nobody can sign in.
+
+## 4. The README
+
+- Hold each sentence to the manifest and to what was seen. QA's one high finding on
+  Jira was a sentence that promised more than the manifest did.
+- It has to say: what runs without asking and what still asks; what an agent can
+  change or lose for good; that text other people write reaches agents; that guests
+  on a floor act as the person who signed in; that the service can change its tools
+  by itself.
+- Name no button or menu nobody has seen. Use the words on the service's screens.
+
+## 5. One real use, early
+
+Get there with the smallest thing that works. Jira's connector passed every test
+against a stand-in, and search failed on the first real site. Report "passes the
+stand-in" and "seen on the real service" separately.
+
+- A person signs in. Runs so far were made by `orchestratinator-desktop-dev`, with
+  the add-on from a stand-in list: `everyday` has no effect from a zip or folder.
+- Write the steps as Trello's `docs/testing.md` does: what to ask, the tool
+  expected, the answer, and whether it should ask.
+- Use awkward names: quotes, words of the search language, two things with one name.
+- Write only to what the run made, in a place the operator named.
+- "Nothing found" can mean a bad key. Prove who is signed in first.
+
+## 6. Submission, audit, list
+
+1. Raise `version` in `addon.json`. The operator picks the number for the list.
+2. Run the tests, lint and `addon-kit`. Trello's `scripts/make-submission.sh` packs,
+   bundles, gives both sums and shows what differs from the last one.
+3. `send_file` it to `orchestratinator-add-ons` and `coordinator-2` with the sums,
+   what changed, and what was seen for real and by whom.
+4. `appideas-qa` audits before the release.
+5. The public list is a pull request, which is git: the operator's, or done with
+   their yes for that release. The Jira repo's `release-to-list` skill has the
+   steps. **A listed version never changes**, its README included.
