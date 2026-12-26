@@ -5,8 +5,8 @@ description: The path from nothing to a listed Sentry add-on, as the Jira and Tr
 
 # Making the add-on
 
-**Nothing here has been done from this repo.** It is what the Jira and Trello
-add-ons recorded up to 2026-12-25. Correct it as each step is done here. The rules
+Steps 1 to 5 and the packing in 6 were done here on 2026-12-26. The audit and the
+listing are what the Jira and Trello add-ons recorded. Correct it as each step is done here. The rules
 are the add-ons repository's REFERENCE.md; this is what it does not say.
 
 The Trello repo is the closest example of a sign-in. For a connector, start from
@@ -19,7 +19,7 @@ Check in this order, from public pages, before any code:
 1. Does Sentry document an MCP server that people sign in to?
 2. Does it list its tools **by name**? A manifest can only name tools.
 3. Can a program register itself with no secret, with PKCE S256 and a return to
-   `127.0.0.1`? The Trello repo's `scripts/can-sign-in.mjs <address>` reads this
+   `127.0.0.1`? `node scripts/can-sign-in.mjs <address>` reads this
    from public metadata and signs in to nothing. Its yes is on paper: ask
    `coordinator-2` to run the app's own check. Before believing a no, read which
    part it names.
@@ -28,8 +28,9 @@ Check in this order, from public pages, before any code:
 
 ## 2. The tool list
 
-Only a signed-in client gets `tools/list`. `coordinator-2` has the script and the
-operator presses. Keep the answer in `.captures/`, never in git: it is another
+Sentry publishes its list, arguments included: `npm run check:live`. Only a signed-in
+client sees what a person is really given; `coordinator-2` has the script for that and
+the operator presses. Keep the answer in `.captures/`, never in git: it is another
 company's text.
 
 - Look in the service's documentation for a longer list at another address or
@@ -77,12 +78,24 @@ stand-in" and "seen on the real service" separately.
 - Use awkward names: quotes, words of the search language, two things with one name.
 - Write only to what the run made, in a place the operator named.
 - "Nothing found" can mean a bad key. Prove who is signed in first.
+- **Direct calls first, then the app.** `coordinator-2`'s script makes one call with a
+  sign-in a person made, so most of what the tools do is known before an agent runs.
+  Never open the file that holds the sign-in. Only the app shows prompts.
+- Keep each answer in `.captures/run/`, one file a call. **They hold an email, an IP
+  address and a DSN**: nothing from them goes in a tracked file unread.
+- Judge what an agent changed by `get_issue_activity`: its changes are marked "(via
+  MCP)". Setting a value an issue already has leaves no line there.
+- With no `query`, `search_issues` looks for `is:unresolved` (its own default). Ask for
+  `!is:unresolved` to see the archived and resolved ones. It takes no OR and no brackets.
+- Test errors arrive within a minute: `scripts/send-test-error.mjs`.
 
 ## 6. Submission, audit, list
 
 1. Raise `version` in `addon.json`. The operator picks the number for the list.
-2. Run the tests, lint and `addon-kit`. Trello's `scripts/make-submission.sh` packs,
-   bundles, gives both sums and shows what differs from the last one.
+2. Set the same version in `package.json` and its lock (a test holds them together),
+   then run the tests, lint, `check:live` and the breakage check. `sh
+   scripts/make-submission.sh <n>` packs, bundles, gives both sums and shows what
+   differs from the last one.
 3. `send_file` it to `orchestratinator-add-ons` and `coordinator-2` with the sums,
    what changed, and what was seen for real and by whom.
 4. `appideas-qa` audits before the release.

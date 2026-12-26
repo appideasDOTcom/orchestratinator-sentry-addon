@@ -5,8 +5,9 @@ description: Run the public add-ons list's own tools (validate, pack, check, cal
 
 # The list's tools
 
-`validate` and `check` were run from this repo on 2026-12-25. `pack` and `call`
-were not: what is said of them is from the Jira and Trello add-ons' notes.
+`validate`, `pack` and `check` have been run from this repo. `scripts/make-submission.sh
+<number>` runs all three and bundles the result. `call` has not: what is said of it is
+from the Jira and Trello add-ons' notes.
 
 ## Node 24 first
 

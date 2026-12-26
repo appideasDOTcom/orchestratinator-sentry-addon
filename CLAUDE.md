@@ -6,13 +6,27 @@ An add-on that will connect the APP(ideas) Orchestratinator
 This file is the repo's brief: rulings, their reasons, and what is undecided.
 Keep it current in the same pass as the change that makes it untrue.
 
-## State, 2026-12-25
+## State, 2026-12-26
 
-- **Onboarded, and nothing built.** There is no add-on, test or design yet. The
-  operator has not yet said what the Sentry add-on should do: wait for that.
-- Everything below was learned from the company documents, the add-ons
-  repository and the Jira and Trello add-ons. **Nothing about Sentry itself has
-  been checked** (see "Leads").
+- **1.3.0 is the version for the list** (operator, 2026-12-26, relayed in 20376), packed as
+  submission 6, the last (20382). Submission 5 has the same number and an older README:
+  its archive isn't the one to list. 1.3.0 is 0.1.3, which passed both readings (20360,
+  20362), with that number and the designer's words for a floor with guests. Left before the list: a
+  signed-in add-on on a floor with a guest (`coordinator-2` has it for all four) and
+  QA's audit. If the operator changes a sentence, the number stays.
+  It is a sign-in: 33 of Sentry's 89 tools, no window. `docs/design.md` has the
+  reasons, `test/sentry-names.json` every decision.
+- **The run in the app is done** (2026-12-26, 0.1.2, by the desktop app's developer,
+  20339): each prompt came where the design says and nowhere else. Results, and those
+  of the direct calls, are in `docs/testing.md`.
+- **All 33 names are in the list a signed-in client is given**
+  (`.captures/tools-list-2026-12-26.json`, 86 tools), with the same arguments.
+- **The test project `orchestratinator-test`** in the organization `appideas` stays until
+  `coordinator-2` says so. The operator then deletes it by hand: no tool can.
+- **Not seen yet: a real link, a floor that has guests, Remove, and Sentry's sign-in
+  page.** The README says only what the scopes show of that page.
+- **Test data** (operator, 2026-12-26, relayed in 20185): tests change or delete only
+  what they made, named "Orchestratinator test". The operator's own items may be read.
 
 ## Who you are here
 
@@ -53,26 +67,28 @@ The rules are `REFERENCE.md` in
 https://github.com/appideasDOTcom/orchestratinator-add-ons. Read it whole before
 writing anything. It wins over this file on the format.
 
-## The first decision: sign-in or connector
+## Sentry: what was found, 2026-12-26
 
-**Settle it before writing any code.** Jira built a whole connector, and a sign-in
-then replaced it. The operator wants the fewest things to type and no prompt for
-an expected action, so a sign-in is preferred where it is possible. The
-`make-the-addon` skill has the order to check in.
-
-## Leads about Sentry: from memory, all unchecked
-
-Check each against Sentry's own pages, then replace this section with findings.
-
-- Sentry is believed to run a hosted MCP server at `mcp.sentry.dev`, with a sign-in.
-- Sentry can also be self-hosted. A sign-in has one fixed address, so it may not
-  serve those people. If so, the README has to say it.
-- **Error messages, breadcrumbs and request data are written by whoever uses the
-  monitored app, strangers included**, and can hold personal data. They reach the
-  agent, so the README's warning about text written by others matters more here
-  than for Jira or Trello.
-- Look for tools that start paid or AI analysis, create projects or keys, or run
-  other tools by name. Each needs its own decision.
+- **A sign-in, settled.** `https://mcp.sentry.dev/mcp` lets a program register itself.
+  `node scripts/can-sign-in.mjs <address>` shows it, and `coordinator-2` signed in.
+- **Sentry publishes its live tool list, with no sign-in**, at
+  `https://mcp.sentry.dev/.mcp/tools.json`. `npm run check:live` holds the manifest to
+  it. Run it before every submission: the server changes often. It lists three old
+  names that a signed-in client isn't given.
+- **The server's source is public** (`getsentry/sentry-mcp` on GitHub). Use it to learn
+  what an argument does; copy nothing from it.
+- **Boxes on Sentry's page decide what is allowed**, not the scopes a program asks for
+  (source). An unticked box hides its tools. All nine scopes are asked for anyway.
+- **Self-hosted Sentry is not served.** The README says so.
+- **Setting when an archived issue comes back asks** (the six `ignore...` arguments).
+  One of them can say "never", and strangers write the text agents read there.
+- **Seer and `create_project` always ask**: no tool cancels the one or deletes the other.
+- **`link_issue` always asks** until somebody has seen what Sentry writes on the ticket.
+- **Sentry stays off floors that have guests** (`shared_floors: false`; operator,
+  2026-12-26, relayed in 20331): its terms let only a customer's employees and
+  contractors use it.
+- **Sentry archived a test issue by itself**, the one whose text asked for that.
+  Unexplained; `docs/testing.md` has it. Don't probe it: the terms forbid it.
 
 ## Rulings
 
@@ -82,9 +98,9 @@ Check each against Sentry's own pages, then replace this section with findings.
 | A question the guide doesn't answer is a gap in the guide. Report it to its owner, one message a finding; don't work around it | The same |
 | Use the other company's name, never its logo, in the icon or a window | Every add-on (operator) |
 | Expected tool calls don't ask each time (`server.everyday`). Never for what can't be undone | Every add-on (operator) |
-| Guests on a floor use the service as the person who added it, and the README warns of it | Jira (operator); REFERENCE.md says it for all |
+| Guests on a floor use the service as the person who added it, and the README warns of it | Jira (operator); REFERENCE.md says it for all. **Not Sentry**: it stays off such floors |
 | The operator picks the version number for the list | Jira and Trello (operator) |
-| License MIT; author "APP(ideas)", `https://appideas.com`; tools only, no window | Jira and Trello. **Not yet given for Sentry**: use as the default and say so |
+| License MIT; author "APP(ideas)", `https://appideas.com`; tools only, no window | Jira and Trello. **Not yet given for Sentry**: used as the default |
 
 An exception given to one add-on does not carry over. Trello's leave to reword
 text unasked is Trello's alone.
@@ -101,8 +117,8 @@ text unasked is Trello's alone.
   unclear, write down what is unclear and ask.
 - **An organization may hold real work, or belong to somebody else.** Select an
   organization or project by name, never by position. A writer takes its target as
-  a required argument. No Sentry organization has been named as safe to write in:
-  ask before the first write.
+  a required argument. Tests write in the organization `appideas`, only
+  in what they made (operator, 2026-12-26, relayed in 20213).
 - A person does every sign-in and types every key. Real credentials never enter
   this repo, a log, a command line or the channel.
 - Every outbound request has a timeout.
@@ -132,6 +148,10 @@ text unasked is Trello's alone.
 | Tooling mechanics, once they work | `.claude/skills/<name>/SKILL.md` |
 | Recorded decisions, test results, instruction for people | `docs/` (stale ones move to `docs/retired/`) |
 | Another company's text, such as a tool list, and sent submissions | `.captures/`, which git ignores. Don't delete it with `.scratch/` |
+
+Tools: `scripts/can-sign-in.mjs`, `scripts/check-live.mjs`, `scripts/send-test-error.mjs`
+(made-up errors for a test project) and `scripts/make-submission.sh`. How to run the
+checks is in `docs/testing.md`.
 
 Skills here: `channel-check` (reading the channel), `addon-kit` (the list's tools)
 and `make-the-addon` (the path from nothing to a listed add-on).

@@ -1,0 +1,89 @@
+{
+  "about": "Names only, written for this repository on 2026-12-26 from the tool list Sentry publishes at https://mcp.sentry.dev/.mcp/tools.json: the tools the add-on may name, what was decided for every argument of each tool that changes something, and the tools left out. 'asks' belongs in the manifest's unless; 'runs' was read and may run without asking. 'everyday': false means the whole tool asks at every call. scripts/check-live.mjs holds all of it to the list as it is today.",
+  "tools": [
+    { "name": "whoami" },
+    { "name": "find_organizations" },
+    { "name": "find_projects" },
+    { "name": "find_teams" },
+    { "name": "find_project_members" },
+    { "name": "find_releases" },
+    { "name": "find_dsns" },
+    { "name": "get_release_details" },
+    { "name": "search_issues" },
+    { "name": "get_issue_details" },
+    { "name": "get_issue_activity" },
+    { "name": "get_issue_breadcrumbs" },
+    { "name": "get_issue_tag_values" },
+    { "name": "get_issue_user_reports" },
+    { "name": "get_event_stacktrace" },
+    { "name": "search_issue_events" },
+    { "name": "find_related_issues" },
+    { "name": "get_sentry_resource" },
+    { "name": "search_errors" },
+    { "name": "search_logs" },
+    { "name": "search_traces" },
+    { "name": "get_trace_details" },
+    { "name": "get_span_details" },
+    { "name": "search_replays" },
+    { "name": "get_replay_details" },
+    { "name": "search_docs" },
+    { "name": "get_doc" },
+    {
+      "name": "update_issue",
+      "writes": true,
+      "required": [],
+      "asks": ["ignoreMode", "ignoreDurationMinutes", "ignoreCount", "ignoreWindowMinutes", "ignoreUserCount", "ignoreUserWindowMinutes"],
+      "why": "Each sets when an archived issue comes back, and ignoreMode can say never. Text in an error is written by strangers, who could ask for that. Without them, an archived issue comes back when it gets worse.",
+      "runs": ["organizationSlug", "regionUrl", "issueId", "issueUrl", "status", "assignedTo", "priority", "inRelease", "inCommit", "inCommitRepository", "reason"]
+    },
+    {
+      "name": "add_issue_note",
+      "writes": true,
+      "required": ["text"],
+      "asks": [],
+      "runs": ["organizationSlug", "regionUrl", "issueId", "issueUrl", "text"]
+    },
+    {
+      "name": "link_issue",
+      "writes": true,
+      "everyday": false,
+      "why": "Nobody has seen whether Sentry writes on the ticket it links, which strangers may be able to read. fields takes anything at all and goes to another company's app.",
+      "required": ["externalIssueUrl"],
+      "asks": [],
+      "runs": ["organizationSlug", "regionUrl", "issueId", "issueUrl", "externalIssueUrl", "integrationId", "appSlug", "fields"]
+    },
+    {
+      "name": "unlink_issue",
+      "writes": true,
+      "everyday": false,
+      "required": ["externalIssueUrl"],
+      "asks": [],
+      "runs": ["organizationSlug", "regionUrl", "issueId", "issueUrl", "externalIssueUrl", "integrationId", "appSlug"]
+    },
+    {
+      "name": "analyze_issue_with_seer",
+      "writes": true,
+      "everyday": false,
+      "required": [],
+      "asks": [],
+      "runs": ["organizationSlug", "regionUrl", "issueId", "issueUrl", "instruction"]
+    },
+    {
+      "name": "create_project",
+      "writes": true,
+      "everyday": false,
+      "required": ["teamSlug", "name"],
+      "asks": [],
+      "runs": ["organizationSlug", "regionUrl", "teamSlug", "name", "slug", "platform", "repository"]
+    }
+  ],
+  "leftOut": {
+    "deletes, or takes access away": ["delete_alert_rule", "delete_dashboard", "delete_metric_monitor", "delete_monitor_environment", "delete_uptime_monitor", "remove_team_from_project"],
+    "sets up the organization, its projects, alerts, monitors or dashboards: a person's job in Sentry": ["add_team_to_project", "approve_snapshot", "create_alert_rule", "create_dashboard", "create_dsn", "create_explore_saved_query", "create_metric_monitor", "create_monitor", "create_team", "create_uptime_monitor", "update_alert_rule", "update_dashboard", "update_dsn", "update_explore_saved_query", "update_metric_monitor", "update_project", "update_uptime_monitor"],
+    "sends an agent's words to the people who make Sentry's server, or reports on a setup run": ["onboarding_status_update", "submit_feedback_to_sentry_team"],
+    "reads alerts, monitors, dashboards, saved queries, snapshots, profiles, metrics or AI conversations; get_sentry_resource opens many of them by link": ["find_alert_rules", "find_dashboards", "find_metric_monitors", "find_monitors", "find_uptime_monitors", "get_agent_conversation_details", "get_alert_options", "get_alert_rule", "get_dashboard_details", "get_explore_saved_query", "get_latest_base_snapshot", "get_metric_monitor_details", "get_monitor_details", "get_profile_details", "get_snapshot", "get_snapshot_image", "get_transaction_profile", "get_uptime_monitor_details", "search_agent_conversations", "search_agent_names", "search_metrics", "search_profiles"],
+    "a file a stranger can have sent": ["get_event_attachment"],
+    "not needed to fix an error": ["find_dropped_events", "get_sentry_mcp_info", "render_issue_chart", "render_sentry_chart", "search_attributes"],
+    "older names Sentry keeps for others": ["get_ai_conversation_details", "search_ai_conversations", "search_events"]
+  }
+}
