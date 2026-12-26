@@ -26,15 +26,17 @@ npm run test:breakages
 ```
 
 `npm run test:breakages -- addon` breaks only the files with that in their name, so
-parts can run side by side.
+parts can run side by side. `test` also takes `scripts/send-test-error.mjs`, so adding up
+the parts `test` and `scripts` counts its six twice.
 
 ## Results of the checks
 
 2026-12-26, version 1.3.0 (submission 6, archive sha256
 `dcbb53ec8e995dc6218b706aaec2d67887a8914177862db22620a7ca454403d2`), Node 24.22.2, macOS:
-`npm test` 125 of 125, lint clean, `check:live` "33 tools. Nothing wrong." and the list's
-`validate`, `pack` and `check` "Nothing wrong". It is 0.1.3 with another number and
-three other words in the README; on 0.1.3, 98 of 98 breakages were red.
+`npm test` 128 of 128, 101 of 101 breakages red, lint clean, `check:live` "33 tools.
+Nothing wrong." and the list's `validate`, `pack` and `check` "Nothing wrong". Three of
+the tests and three breakages came from the audit, which is in
+[qa-audit-2026-12-26.md](qa-audit-2026-12-26.md) with the known gaps.
 The tools are those of 0.1.2, whose names and arguments fit the list a signed-in client
 was given that day.
 

@@ -40,8 +40,10 @@ this repo's root:
 ```sh
 mkdir -p .scratch/list-main
 git -C ../orchestratinator-add-ons archive origin/main | tar x -C .scratch/list-main
-sh scripts/make-submission.sh <number> .scratch/list-main
 ```
+
+`make-submission.sh` does this by itself and prints the commit it took. That is `main` as
+last fetched: compare it with the public one.
 
 Copy again before each use: the tools change. `cd` carries over to the next
 command, so go back to the root after.

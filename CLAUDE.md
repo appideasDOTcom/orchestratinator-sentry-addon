@@ -12,7 +12,9 @@ Keep it current in the same pass as the change that makes it untrue.
   submission 6, the last (20382). Submission 5 has the same number and an older README:
   its archive isn't the one to list. 1.3.0 is 0.1.3, which passed both readings (20360,
   20362), with that number and the designer's words for a floor with guests.
-- **Ready for QA** (20411). The operator opens QA; no pull request before that and their go.
+- **It passed QA on 2026-12-26** (20460). Two low findings, in a test and a script, are
+  closed, with `addon/` unchanged: `docs/qa-audit-2026-12-26.md` has the numbers and the
+  known gaps. No pull request before the operator's go, which comes through `appideas-qa`.
   **Change nothing in `addon/` unless QA asks.** The branch for the list then starts from
   the public repository's `main`, not `develop`.
 - **On a floor with a guest, the signed-in run passed** (relayed in 20411). The round's

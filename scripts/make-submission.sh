@@ -5,8 +5,10 @@
 #   scripts/make-submission.sh <number> [<the add-ons repository>]
 #
 # The add-ons repository is taken from the folder beside this one when it is
-# not given. Node 24 or later must be the node on PATH. It ends with the two
-# sums to send, and with what differs from the submission before it.
+# not given, and its tools from the public main there, as last fetched. A folder
+# that is no git checkout is taken as it is. Node 24 or later must be the node
+# on PATH. It ends with the two sums to send, and with what differs from the
+# submission before it.
 set -eu
 
 number=${1:-}
@@ -26,7 +28,19 @@ bundle="$out/$id-$version-submission-$number.tgz"
 
 rm -rf "$copy"
 mkdir -p "$copy" "$out"
-rsync -a --exclude .git "$list/" "$copy/"
+# The files in the checkout may be an older branch, whose tools refuse a good add-on.
+# Only a .git of its own counts: a plain folder in here would answer with this
+# repository's main.
+if [ -e "$list/.git" ]; then
+  main=$(git -C "$list" rev-parse --short --verify --quiet origin/main) || { echo "The checkout at $list has no origin/main. Fetch it, or give a plain folder."; exit 2; }
+  git -C "$list" archive --output "$copy/main.tar" origin/main
+  tar xf "$copy/main.tar" -C "$copy"
+  rm "$copy/main.tar"
+  echo "The list's tools: origin/main, $main, as last fetched"
+else
+  rsync -a "$list/" "$copy/"
+  echo "The list's tools: the files in $list"
+fi
 
 cd "$copy"
 node tools/validate.mjs "$root/addon"

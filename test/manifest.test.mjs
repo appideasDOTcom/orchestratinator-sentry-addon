@@ -205,6 +205,7 @@ test('an entry with no unless, a misspelt one, or a tool named twice fails the c
 // the sentence here only after that. This cannot see a sentence added elsewhere
 // that says the opposite.
 const promises = {
+  'whose add-on it is': 'The add-on itself is not made or endorsed by Sentry.',
   'what it cannot do': 'The add-on can\'t delete an issue, a comment or a project. It doesn\'t change alerts, monitors, dashboards, teams or a project that is already there.',
   'what runs without asking': 'When you add Sentry from the public list, agents on the floors you choose search and read your projects, issues, events, logs, traces, replays and releases, and resolve, archive, reopen, prioritize, assign and comment on issues, **without asking you**.',
   'what still asks': 'They **still ask** before they set when an archived issue comes back, before they link an issue to a ticket or remove a link, before they start Seer, and before they create a project.',
@@ -217,10 +218,12 @@ const promises = {
   'seeing people': '- **See people.** Your name and email address, the names and email addresses of a project\'s members, and what your apps send to Sentry about the people who use them, such as an IP address and a city.',
   'where to see it': 'Each change is in the issue\'s activity in Sentry under your name, marked "via MCP".',
   'a zip or a folder': 'If you add Sentry from a zip or a folder, none of this applies: your agents ask as they do for any other tool.',
-  'strangers\' words': '**Text strangers write reaches your agents.** Almost everything in Sentry comes from your apps, and anyone who can cause an error in one can put words in it',
+  'strangers\' words': '**Text strangers write reaches your agents.** Almost everything in Sentry comes from your apps, and anyone who can cause an error in one can put words in it: an error message, a web address, a form field, a user\'s feedback.',
+  'what those words can do': 'Those words can be meant to steer an agent, which can change issues as you and work in your code. Tick only the floors that need Sentry.',
   'guests on a floor': '**It stays off floors that have guests.** Agents there don\'t get these tools, because they act as you, and Sentry\'s terms let only people who work for your organization use it.',
   'a guest who comes later': 'What agents already wrote on a floor stays there, and a guest you invite later can read it.',
   'a Sentry of one\'s own': '**It works with Sentry\'s own cloud, sentry.io.** It can\'t reach a Sentry you host yourself.',
+  'what is not allowed on Sentry\'s page': 'What you don\'t allow on Sentry\'s page, your agents have no tool for.',
   'what the sign-in asks for and nothing uses': 'The sign-in also asks for access to change alerts, dashboards and teams. This add-on gives your agents no tool that changes those.',
   'an AI model at Sentry': 'When a search fails or finds nothing, that server can use an AI model to suggest a better one.',
   'what Sentry can change': 'Sentry can change what its tools do without a new version of this add-on.',
