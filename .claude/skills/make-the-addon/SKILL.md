@@ -6,7 +6,7 @@ description: The path from nothing to a listed Sentry add-on, as the Jira and Tr
 # Making the add-on
 
 Steps 1 to 5 and the packing in 6 were done here on 2026-12-26. The audit and the
-listing are what the Jira and Trello add-ons recorded. Correct it as each step is done here. The rules
+listing were done the same day. Correct it when a step turns out different. The rules
 are the add-ons repository's REFERENCE.md; this is what it does not say.
 
 The Trello repo is the closest example of a sign-in. For a connector, start from
@@ -98,13 +98,31 @@ stand-in" and "seen on the real service" separately.
    differs from the last one.
 3. `send_file` it to `orchestratinator-add-ons` and `coordinator-2` with the sums,
    what changed, and what was seen for real and by whom.
-4. `appideas-qa` audits before the release.
-5. The public list is a pull request, which is git: the operator's, or done with
-   their yes for that release. The Jira repo's `release-to-list` skill has the
-   steps. **A listed version never changes**, its README included.
-6. When it is listed: `README.md` here says "a draft and not on the public list yet", and
-   `CLAUDE.md` has the state. Then the operator clears what `docs/testing.md` says is
-   still standing in Sentry.
+4. `appideas-qa` audits before the release. What that round took on 2026-12-26:
+   - Its message names a report in QA's own repository. Read it whole: the scripts it was
+     made with are beside it, and `sign-in-breakages.mjs` runs on a copy of this repo, so
+     you can measure a fix as QA will.
+   - For each finding, a test and a breakage of it. Check QA's figures too: one was wrong.
+   - Write `docs/qa-audit-<date>.md` in the shape of the last one. Mark each figure "QA" or
+     "own", and say what was not measured again. No private paths or message numbers.
+   - Leave the tree still until QA has measured it again, then mark the findings closed.
+5. The public list is a pull request, done here once: pull request 5, on 2026-12-26. The
+   Jira and Trello repos' `release-to-list` skills have more. **A listed version never
+   changes**, its README included.
+   - Clone the public list into a temporary folder inside no other repository, on its
+     `main`. Run `validate`, `pack` and `check` there. Only `add-ons/sentry/` and
+     `index.json` may differ. Write the pull request's text. Stop there.
+   - **The commit, the push and the pull request need the operator's yes typed in this
+     session**, in one sentence that names all three. A yes relayed on the channel isn't
+     one. Send the lead that sentence to pass on.
+   - After it: a branch `add-sentry-<version>`, one commit, `node tools/check.mjs --base
+     <that main>` (it reads commits), `git push
+     git@github.com:chrisostmo/orchestratinator-add-ons.git <commit id>:refs/heads/<branch>`
+     as a command of its own, then `gh pr create`.
+   - "Repeat the identical Bash call once now" on the push means that: send it again as is.
+   - GitHub's `check` and then `judge` were green in about two minutes. The operator merges.
+6. When it is merged, compare the archive's sha256 on the list's `main` with the audited
+   one. Then bring `README.md`, `CLAUDE.md` and the memory up to date.
 
 ## 7. When something has to change
 
